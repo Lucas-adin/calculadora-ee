@@ -42,17 +42,17 @@ def calcular():
     if total <= 3:
         nivel = "Baixo"
         mensagem = "O sistema apresenta baixo risco ético."
-        recomendacao = "Continue monitorando os critérios éticos."
+        recomendacao = "Mantenha o monitoramento e as boas práticas."
 
     elif total <= 6:
         nivel = "Médio"
         mensagem = "O sistema apresenta risco ético moderado."
-        recomendacao = "Revise os critérios que precisam de melhorias."
+        recomendacao = "Identifique e corrija os critérios que precisam de melhorias."
 
     else:
         nivel = "Alto"
         mensagem = "O sistema apresenta alto risco ético."
-        recomendacao = "Priorize a correção dos problemas identificados."
+        recomendacao = "Realize uma revisão dos critérios éticos antes de utilizar o sistema."
 
     salvar_avaliacao(respostas, total, nivel)
 
