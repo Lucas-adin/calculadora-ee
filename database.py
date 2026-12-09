@@ -73,7 +73,18 @@ def contar_avaliacoes():
         """).fetchone()
 
         return resultado[0]
+    
+def consultar_por_nivel(nivel):
+    with closing(sqlite3.connect(BANCO)) as conexao:
+        conexao.row_factory = sqlite3.Row
 
+        resultados = conexao.execute("""
+            SELECT * FROM avaliacoes
+            WHERE nivel = ?
+            ORDER BY id DESC
+        """, (nivel,)).fetchall()
+
+        return [dict(linha) for linha in resultados]
 
 if __name__ == "__main__":
     criar_banco()
