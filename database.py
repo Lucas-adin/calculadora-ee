@@ -86,6 +86,15 @@ def consultar_por_nivel(nivel):
 
         return [dict(linha) for linha in resultados]
 
+    
+def media_pontuacoes():
+    with closing(sqlite3.connect(BANCO)) as conexao:
+        resultado = conexao.execute("""
+            SELECT AVG(pontuacao) FROM avaliacoes
+        """).fetchone()
+
+        return round(resultado[0], 2) if resultado[0] is not None else 0    
+
 if __name__ == "__main__":
     criar_banco()
     print("Banco de dados criado com sucesso!")
