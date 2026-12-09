@@ -66,6 +66,14 @@ def consultar_avaliacoes():
 
         return [dict(linha) for linha in resultados]
 
+def contar_avaliacoes():
+    with closing(sqlite3.connect(BANCO)) as conexao:
+        resultado = conexao.execute("""
+            SELECT COUNT(*) FROM avaliacoes
+        """).fetchone()
+
+        return resultado[0]
+
 
 if __name__ == "__main__":
     criar_banco()
