@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard de Risco Ético</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f0f4f8;
+            margin: 0;
+            color: #243447;
+        }
+
+        header {
+            background: #1565c0;
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 30px auto;
+            padding: 20px;
+        }
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+            gap: 15px;
+        }
+
+        .card {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            text-align: center;
+            box-shadow: 0 3px 10px #00000012;
+        }
+
+        .numero {
+            font-size: 36px;
+            font-weight: bold;
+        }
+
+        .baixo { color: #16a34a; }
+        .medio { color: #b7791f; }
+        .alto { color: #dc2626; }
+
+        .grafico {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            margin-top: 25px;
+        }
+
+        .barra {
+            background: #e5e7eb;
+            height: 25px;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        .preenchimento {
+            height: 100%;
+        }
+
+        .botao {
+            display: inline-block;
+            margin-top: 25px;
+            padding: 12px 24px;
+            background: #1565c0;
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>Dashboard de Risco Ético</h1>
+    <p>Monitoramento e análise das avaliações</p>
+</header>
+
+<div class="container">
+
+    <div class="cards">
+
+        <div class="card">
+            <p>Total de avaliações</p>
+            <div class="numero">{{ total }}</div>
+        </div>
+
+        <div class="card">
+            <p>Média de risco</p>
+            <div class="numero">
+                {{ media if total else "—" }}
+            </div>
+        </div>
+
+        <div class="card">
+            <p>Baixo risco</p>
+            <div class="numero baixo">
+                {{ riscos.get('Baixo', 0) }}
+            </div>
+        </div>
+
+        <div class="card">
+            <p>Médio risco</p>
+            <div class="numero medio">
+                {{ riscos.get('Médio', 0) }}
+            </div>
+        </div>
+
+        <div class="card">
+            <p>Alto risco</p>
+            <div class="numero alto">
+                {{ riscos.get('Alto', 0) }}
+            </div>
+        </div>
+
+    </div>
+
+    <div class="grafico">
+
+        <h2>Distribuição dos níveis de risco</h2>
+
+        {% if total == 0 %}
+            <p>Nenhuma avaliação registrada.</p>
+        {% endif %}
+
+        {% for nivel, cor in [
+            ('Baixo', '#16a34a'),
+            ('Médio', '#eab308'),
+            ('Alto', '#dc2626')
+        ] %}
+
+        {% set quantidade = riscos.get(nivel, 0) %}
+        {% set percentual = (quantidade / total * 100) if total else 0 %}
+
+        <p>
+            {{ nivel }} risco:
+            {{ quantidade }} avaliações
+            ({{ percentual | round(1) }}%)
+        </p>
+
+        <div class="barra">
+            <div class="preenchimento"
+                 style="width: {{ percentual }}%; background: {{ cor }};">
+            </div>
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+    <a class="botao" href="/">
+        Voltar para a calculadora
+    </a>
+
+</div>
+
+</body>
+</html>
