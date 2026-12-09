@@ -1,44 +1,48 @@
-
 from flask import Flask, render_template, request
+from database import salvar_avaliacao
 
 app = Flask(__name__)
 
+PERGUNTAS = [
+    "dados",
+    "transparencia",
+    "vies",
+    "seguranca",
+    "supervisao"
+]
 
-@app.route('/')
+PONTUACAO = {
+    "nao": 2,
+    "parcial": 1,
+    "sim": 0
+}
+
+
+@app.route("/")
 def inicio():
-    return render_template('index.html', resultado=None)
+    return render_template(
+        "index.html", resultado=None
+    )
 
 
-@app.route('/calcular', methods=['POST'])
+@app.route("/calcular", methods=["POST"])
 def calcular():
-    perguntas = [
-        'dados',
-        'transparencia',
-        'vies',
-        'seguranca',
-        'supervisao'
-    ]
-
-    pontuacao_respostas = {
-        'nao': 2,
-        'parcial': 1,
-        'sim': 0
-    }
-
+    respostas = {}
     total = 0
 
-    for pergunta in perguntas:
+    for pergunta in PERGUNTAS:
         resposta = request.form.get(pergunta)
 
-        if resposta not in pontuacao_respostas:
-            return "Responda todas as perguntas corretamente.", 400
+        if resposta not in PONTUACAO:
+            return "Responda todas as perguntas.", 400
 
-        total += pontuacao_respostas[resposta]
+        respostas[pergunta] = resposta
+        total += PONTUACAO[resposta]
 
     if total <= 3:
         nivel = "Baixo"
         mensagem = "O sistema apresenta baixo risco ético."
-        recomendacao = "Continue monitorando os critérios éticos da IA."
+        recomendacao = "Continue monitorando os critérios éticos."
 
     elif total <= 6:
         nivel = "Médio"
@@ -48,10 +52,12 @@ def calcular():
     else:
         nivel = "Alto"
         mensagem = "O sistema apresenta alto risco ético."
-        recomendacao = "Priorize a correção dos problemas identificados e realize uma nova avaliação."
+        recomendacao = "Priorize a correção dos problemas identificados."
+
+    salvar_avaliacao(respostas, total, nivel)
 
     return render_template(
-        'index.html',
+        "index.html",
         resultado=total,
         nivel=nivel,
         mensagem=mensagem,
@@ -59,5 +65,5 @@ def calcular():
     )
 
 
-if __name__ == '__main__':
-    app.run(debug=True)
+if __name__ == "__main__":
+    app.run(debug=False)
