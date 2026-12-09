@@ -186,3 +186,40 @@ de riscos éticos em sistemas de saúde.
 O sistema possui finalidade acadêmica e não
 substitui avaliações clínicas ou profissionais
 especializados.
+
+## Evidências do desenvolvimento
+
+### 1. Tela inicial da calculadora
+
+Interface principal do sistema, com acesso ao
+questionário e ao dashboard de avaliações.
+
+![Tela inicial](1%20tela-inicial.png)
+
+### 2. Questionário de avaliação
+
+Interface responsável pela coleta das respostas
+utilizadas no cálculo do risco ético.
+
+![Questionário](2%20questionario.png)
+
+### 3. Dashboard de análise de dados
+
+Painel de monitoramento com indicadores,
+média de pontuação e distribuição dos riscos.
+
+![Dashboard](3%20dashboard.png)
+
+### 4. Testes automatizados
+
+Execução de 11 testes automatizados com sucesso
+e validação de 243 cenários simulados.
+
+![Testes automatizados](4%20teste%20.png)
+
+### 5. Histórico de desenvolvimento
+
+Registro das alterações e da evolução do
+sistema por meio do versionamento no GitHub.
+
+![Histórico de commits](commits.png)
