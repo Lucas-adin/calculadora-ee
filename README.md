@@ -212,7 +212,7 @@ média de pontuação e distribuição dos riscos.
 
 ### 4. Testes automatizados
 
-Execução de 11 testes automatizados com sucesso
+Execução de 6 testes automatizados com sucesso
 e validação de 243 cenários simulados.
 
 ![Testes automatizados](4%20teste%20.png)
