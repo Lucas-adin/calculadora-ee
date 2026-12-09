@@ -1,8 +1,13 @@
 from flask import Flask, render_template, request
-from database import salvar_avaliacao
+from database import (
+    salvar_avaliacao,
+    criar_banco,
+    contar_avaliacoes,
+    media_pontuacoes,
+    resumo_riscos
+)
 
 app = Flask(__name__)
-
 PERGUNTAS = [
     "dados",
     "transparencia",
@@ -63,6 +68,18 @@ def calcular():
         mensagem=mensagem,
         recomendacao=recomendacao
     )
+
+@app.route("/dashboard")
+def dashboard():
+    criar_banco()
+
+    return render_template(
+        "dashboard.html",
+        total=contar_avaliacoes(),
+        media=media_pontuacoes(),
+        riscos=resumo_riscos()
+    )
+
 
 
 if __name__ == "__main__":
