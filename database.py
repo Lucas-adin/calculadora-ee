@@ -95,6 +95,19 @@ def media_pontuacoes():
 
         return round(resultado[0], 2) if resultado[0] is not None else 0    
 
+def resumo_riscos():
+    with closing(sqlite3.connect(BANCO)) as conexao:
+        resultados = conexao.execute("""
+            SELECT nivel, COUNT(*) AS quantidade
+            FROM avaliacoes
+            GROUP BY nivel
+        """).fetchall()
+
+        return {
+            linha[0]: linha[1]
+            for linha in resultados
+        }
+
 if __name__ == "__main__":
     criar_banco()
     print("Banco de dados criado com sucesso!")
