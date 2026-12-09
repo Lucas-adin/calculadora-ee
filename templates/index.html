@@ -52,7 +52,7 @@
         <form action="{{ url_for('calcular') }}" method="POST">
 
             <div class="pergunta">
-                <label for="dados">1. Uso de dados sensíveis</label>
+                <label for="dados">1. O sistema protege adequadamente os dados pessoais e sensíveis que utiliza?</label>
                 <select id="dados" name="dados" required>
                     <option value="" disabled selected>Selecione uma resposta</option>
                     <option value="nao">Não</option>
@@ -62,7 +62,7 @@
             </div>
 
             <div class="pergunta">
-                <label for="transparencia">2. Transparência da IA</label>
+                <label for="transparencia">2. O sistema explica como suas decisões são tomadas?</label>
                 <select id="transparencia" name="transparencia" required>
                     <option value="" disabled selected>Selecione uma resposta</option>
                     <option value="nao">Não</option>
@@ -72,7 +72,7 @@
             </div>
 
             <div class="pergunta">
-                <label for="vies">3. Testes contra vieses</label>
+               <label for="vies">3. O sistema realiza testes para identificar e reduzir vieses?</label>
                 <select id="vies" name="vies" required>
                     <option value="" disabled selected>Selecione uma resposta</option>
                     <option value="nao">Não</option>
@@ -82,7 +82,7 @@
             </div>
 
             <div class="pergunta">
-                <label for="seguranca">4. Segurança dos dados</label>
+                <label for="seguranca">4. O sistema possui mecanismos de segurança contra acessos não autorizados?</label>
                 <select id="seguranca" name="seguranca" required>
                     <option value="" disabled selected>Selecione uma resposta</option>
                     <option value="nao">Não</option>
@@ -92,7 +92,7 @@
             </div>
 
             <div class="pergunta">
-                <label for="supervisao">5. Supervisão humana</label>
+                <label for="supervisao">5. Existe supervisão humana sobre as decisões da IA?</label>
                 <select id="supervisao" name="supervisao" required>
                     <option value="" disabled selected>Selecione uma resposta</option>
                     <option value="nao">Não</option>
